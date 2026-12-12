@@ -22,6 +22,9 @@ C'est l'étape « laboratoire » pour ancrer les mécanismes de Spring Security 
 
 *Intérêt pédagogique :* Tu vois concrètement où vit le `SecurityContext`, comment fonctionnent les filtres et pourquoi écrire/maintenir sa propre logique d'authentification et de gestion de jetons devient vite lourd.
 
+
+[dépôt backend / branche Spring Security](https://github.com/iliasse-e/e-banking-backend/tree/spring-security)
+
 ---
 
 ### Phase 3 : Migration du Back-end vers Keycloak (OAuth2 Resource Server)

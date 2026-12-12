@@ -4,6 +4,12 @@ Avant de parler de sécurité complexe, il te faut un périmètre fonctionnel co
 
 * **Côté API Spring Boot :** Ajouter un fichier de configuration pour autoriser les CORS
 * **Côté Front Angular :** Crée les pages ou vues essentielles (tableau de bord / comptes, formulaire de virement, affichage d'erreurs).
+
+[Appli frontend](https://github.com/iliasse-e/e-banking-frontend)
+
+
+[Appli backend](https://github.com/iliasse-e/e-banking-backend)
+
 ---
 
 ### Phase 2 : Spring Security classique (Auth locale / JWT maison)

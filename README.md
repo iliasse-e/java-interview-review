@@ -3,7 +3,7 @@
 
 Ce cours utilise le dépot [E BANKING](https://github.com/iliasse-e/e-banking-backend) pour illustrer des cas concrets.
 
-#### **Semaine 1 (1 à 2 jours max) : Java Moderne & Le socle Spring Boot**
+#### **Module 1 (1 à 2 jours max) : Java Moderne & Le socle Spring Boot**
 
 * **Ce qu'on survole rapidement (puisque tu connais) :** L'IoC, l'injection par constructeur, les controllers REST de base.
 * **Ce qu'on bosse à fond (Le Java Moderne & Pièges) :**
@@ -13,7 +13,7 @@ Ce cours utilise le dépot [E BANKING](https://github.com/iliasse-e/e-banking-ba
 
 
 
-#### **Semaine 2 (3 à 4 jours) : JPA Avancé, Relations & Le Piège du N+1**
+#### **Module 2 (3 à 4 jours) : JPA Avancé, Relations & Le Piège du N+1**
 
 * **Ton point noir identifié :** Les relations entre entités et le SQL sous-jacent.
 * **Le programme de la semaine :**
@@ -24,7 +24,7 @@ Ce cours utilise le dépot [E BANKING](https://github.com/iliasse-e/e-banking-ba
 * **Le problème du N+1 :** Comprendre pourquoi Hibernate génère 50 requêtes SQL là où tu en voulais une seule, et comment le résoudre (`JOIN FETCH`, entités graph).
 
 
-#### **Semaine 3 (2 semaines) : L'Affrontement Final (Sécurité, Keycloak, Tests & Docker)**
+#### **Module 3 & 4 (2 semaines) : L'Affrontement Final (Sécurité, Keycloak, Tests & Docker)**
 
 *C'est le gros morceau, celui qui demande le plus de temps.*
 

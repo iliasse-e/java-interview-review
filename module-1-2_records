@@ -1,0 +1,68 @@
+On oublie deux minutes la théorie « de cours » et on regarde ça de manière concrète : un `record`, c'est juste **un raccourci propre pour les boîtes à données qui ne doivent pas bouger**.
+
+### 1. Quel problème ça résout ?
+
+Avant les `record`, quand tu voulais juste transporter 3 ou 4 infos (par exemple le résultat d'un virement ou les champs d'un client renvoyés par l'API), tu devais écrire une classe Java de 40 lignes :
+
+* attributs `private final`
+* constructeur
+* getters (`getAmount()`, etc.)
+* `equals`, `hashCode`, `toString`
+
+Et en plus de la lourdeur, tu avais deux risques :
+
+1. **Mutation accidentelle** : quelqu'un modifie un objet en route dans un service ou un controller, et le reste du code reçoit un état incohérent.
+2. **Bruit visuel** : tu passes plus de temps à lire du boilerplate qu'à comprendre ce que fait la méthode.
+
+Le `record` dit au compilateur : *« c'est juste un paquet de valeurs figées ; génère le reste et empêche de réassigner les champs »*.
+
+### 2. Tu les mets où dans le code ?
+
+Dans **`e-banking-backend`**, tu les ranges dans des packages dédiés aux **contrats / échanges**, jamais dans `entity/` :
+
+```text
+src/main/java/.../ebanking/
+├── entity/        -> classes JPA (@Entity) : Customer, BankAccount...
+├── repository/    -> interfaces Spring Data JPA
+├── service/       -> logique métier
+├── web/ (ou api/) -> controllers REST
+└── dto/           -> tes records :
+    ├── request/   -> TransferRequest, CreateCustomerRequest
+    └── response/  -> CustomerResponse, AccountResponse, TransferResult
+
+```
+
+### 3. Exemple concret dans `e-banking-backend`
+
+Imagine ton endpoint de virement ou de consultation client :
+
+* **Entrée (`POST /api/transfers`)** :
+```java
+public record TransferRequest(
+    String fromIban,
+    String toIban,
+    BigDecimal amount
+) {}
+
+```
+
+
+* **Sortie (`GET /api/customers`)** :
+```java
+public record CustomerResponse(
+    Long id,
+    String name,
+    String email
+) {}
+
+```
+
+
+* **Dans le service / controller** : tu prends ton entité JPA `Customer`, tu la transformes en `CustomerResponse`, et c'est ça que Jackson sérialise en JSON.
+
+### 4. Est-ce que tu devrais les implémenter dans ton projet ?
+
+* **Oui, sur les DTOs d'entrée/sortie (request/response)** si tu veux du code plus lisible et propre pour un entretien ou un portfolio — surtout si tu as déjà des classes DTO pleines de getters/setters.
+* **Non, pas sur tes entités JPA** (`@Entity`) ni sur tout le projet dans l'urgence : si ton backend tourne déjà sous Docker avec Keycloak et PostgreSQL, c'est un **refactoring de confort**, pas un blocage fonctionnel.
+
+Un bon réflexe pour trancher : *« Est-ce que cet objet a besoin d'un cycle de vie / d'être suivi par Hibernate ? »* Si oui -> `class` + `@Entity`. Si c'est juste un aller-retour HTTP ou un résultat figé -> `record`.
